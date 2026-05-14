@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Medical Reports Dashboard</title>
+    <link rel="Website Icon" href="medicare.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Medical Reports Dashboard</h1>
+      <p>Population view of BMI, blood pressure, glucose, and cholesterol from your cohort CSV.</p>
+      <div class="toolbar">
+        <label class="btn btn-primary file-btn">
+          Load CSV
+          <input id="fileInput" type="file" accept=".csv,text/csv" />
+        </label>
+        <button type="button" class="btn" id="btnReload">Try auto-load again</button>
+        <span class="status" id="status">Loading…</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="kpi-grid" aria-label="Summary metrics">
+        <div class="kpi">
+          <div class="kpi-label">Patients</div>
+          <div class="kpi-value" id="kpi-count">—</div>
+          <div class="kpi-sub">records in file</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Mean BMI</div>
+          <div class="kpi-value" id="kpi-bmi">—</div>
+          <div class="kpi-sub">kg/m²</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Mean glucose</div>
+          <div class="kpi-value" id="kpi-glucose">—</div>
+          <div class="kpi-sub">mg/dL</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Mean cholesterol</div>
+          <div class="kpi-value" id="kpi-chol">—</div>
+          <div class="kpi-sub">mg/dL total</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Mean BP</div>
+          <div class="kpi-value" id="kpi-bp">—</div>
+          <div class="kpi-sub">systolic/diastolic</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Flagged high-risk*</div>
+          <div class="kpi-value" id="kpi-risk">—</div>
+          <div class="kpi-sub" id="kpi-risk-sub">obese, high glucose/chol, or BP stage 2+</div>
+        </div>
+      </section>
+
+      <div id="insights" class="insights"></div>
+
+      <section class="charts-grid" aria-label="Charts">
+        <div class="chart-card">
+          <h2>BMI category distribution</h2>
+          <div class="chart-wrap"><canvas id="chartBmi"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h2>Glucose distribution (mg/dL)</h2>
+          <div class="chart-wrap"><canvas id="chartGlucose"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h2>Cholesterol distribution (mg/dL)</h2>
+          <div class="chart-wrap"><canvas id="chartChol"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h2>BMI vs glucose (sampled)</h2>
+          <div class="chart-wrap tall"><canvas id="chartScatter"></canvas></div>
+        </div>
+      </section>
+
+      <section class="table-section" aria-label="Patient table">
+        <h2>Patient records</h2>
+        <div class="table-controls">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search by Patient ID or name…"
+            autocomplete="off"
+          />
+        </div>
+        <div class="table-scroll">
+          <table id="patientTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>BMI</th>
+                <th>BMI class</th>
+                <th>BP</th>
+                <th>BP flag</th>
+                <th>Glucose</th>
+                <th>Glucose flag</th>
+                <th>Cholesterol</th>
+                <th>Chol flag</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="footer-note" id="tableMeta"></p>
+        <p class="footer-note">
+          *Risk flags use simplified thresholds for visualization (BMI ≥30, glucose ≥126, total cholesterol ≥240, BP
+          ≥140/90). Not a substitute for clinical judgment. Demo dataset only.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
